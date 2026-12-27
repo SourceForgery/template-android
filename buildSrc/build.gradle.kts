@@ -19,4 +19,4 @@ dependencies {
     testImplementation(libs.coroutines.core)
 }
 
-kotlin.sourceSets.named("test") { kotlin.srcDir("src/runtime/kotlin") }\n
+kotlin.sourceSets.named("test") { kotlin.srcDir("src/runtime/kotlin") }

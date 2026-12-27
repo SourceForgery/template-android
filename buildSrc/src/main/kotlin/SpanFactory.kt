@@ -13,4 +13,4 @@ abstract class SpanFactory : AsmClassVisitorFactory<InstrumentationParameters.No
         classContext: ClassContext,
         nextClassVisitor: ClassVisitor,
     ) = SpanVisitor(nextClassVisitor)
-}\n
+}

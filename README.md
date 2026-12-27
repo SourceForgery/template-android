@@ -16,4 +16,4 @@ GitHub Actions runs checks and uploads the debug APK on master, pull requests an
 
 Device tests are off by default. With a connected device or running emulator, use `./gradlew :app:connectedDebugAndroidTest`. To enable them in CI, uncomment the two steps marked in .github/workflows/ci.yml, keeping the regular build step.
 
-Task timings are automatic in Actions. Use `-PtaskTimings=true` locally. The [OpenTelemetry plugin](buildSrc/README.md) is available on request through the app plugins block. The example sends no telemetry.\n
+Task timings are automatic in Actions. Use `-PtaskTimings=true` locally. The [OpenTelemetry plugin](buildSrc/README.md) is available on request through the app plugins block. The example sends no telemetry.

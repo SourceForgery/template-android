@@ -110,4 +110,4 @@ fun staticCall(
 suspend fun staticSuspend(value: String?): String? {
     yield()
     return value
-}\n
+}

@@ -19,4 +19,4 @@ pluginManager.withPlugin("com.android.application") {
             FramesComputationMode.COMPUTE_FRAMES_FOR_INSTRUMENTED_METHODS,
         )
     }
-}\n
+}

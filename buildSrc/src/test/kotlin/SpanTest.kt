@@ -241,4 +241,4 @@ class SpanTest {
             yield()
             checkFailure()
         }
-}\n
+}

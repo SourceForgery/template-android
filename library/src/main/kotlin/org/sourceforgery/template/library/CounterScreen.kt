@@ -28,4 +28,4 @@ fun CounterScreen() {
     }
 }
 
-internal fun increment(count: Int): Int = if (count == Int.MAX_VALUE) 0 else count + 1\n
+internal fun increment(count: Int): Int = if (count == Int.MAX_VALUE) 0 else count + 1

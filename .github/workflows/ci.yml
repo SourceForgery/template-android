@@ -48,4 +48,4 @@ jobs:
         with:
           name: template-android-debug
           path: app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error\n
+          if-no-files-found: error

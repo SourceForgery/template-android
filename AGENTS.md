@@ -8,4 +8,4 @@ Keep the launcher and app wiring in app. Put reusable UI and logic in library. D
 - Fix failures and rerun the checks. Review the diff for credentials, signing files and generated output. Never publish an APK if the checks fail.
 - If the local Android toolchain is missing, disclose which checks could not run and resolve the missing prerequisites before pushing. Confirm CI passes before reporting success.
 - Add tests for behavior changes. Keep emulator setup and device tests commented out in CI unless explicitly requested. Run `./gradlew :app:connectedDebugAndroidTest` on a device when needed and report untested behavior.
-- Keep task timings enabled in CI and OpenTelemetry opt-in. Avoid sensitive data in logs and spans.\n
+- Keep task timings enabled in CI and OpenTelemetry opt-in. Avoid sensitive data in logs and spans.

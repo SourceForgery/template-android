@@ -16,4 +16,4 @@ class MainActivityTest {
         compose.onNodeWithText("Count: 0").performClick()
         compose.onNodeWithText("Count: 1").assertIsDisplayed()
     }
-}\n
+}

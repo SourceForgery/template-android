@@ -15,4 +15,4 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "template-android"
-include(":app", ":library")\n
+include(":app", ":library")

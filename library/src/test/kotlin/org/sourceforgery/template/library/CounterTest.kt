@@ -10,4 +10,4 @@ class CounterTest {
         assertEquals(Int.MAX_VALUE, increment(Int.MAX_VALUE - 1))
         assertEquals(0, increment(Int.MAX_VALUE))
     }
-}\n
+}

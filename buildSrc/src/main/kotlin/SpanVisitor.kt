@@ -197,4 +197,4 @@ class SpanVisitor(
         returnValue()
         mark(entry)
     }
-}\n
+}

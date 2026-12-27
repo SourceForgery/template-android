@@ -16,4 +16,4 @@ if (enabled.orNull.toBoolean()) {
             TaskTimings::class.java,
         ) {}
     objects.newInstance(TaskTimingServices::class.java).events.onTaskCompletion(timings)
-}\n
+}

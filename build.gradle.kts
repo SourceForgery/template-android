@@ -50,4 +50,4 @@ tasks.check {
     if (runDeviceTests) {
         dependsOn(":app:connectedDebugAndroidTest")
     }
-}\n
+}

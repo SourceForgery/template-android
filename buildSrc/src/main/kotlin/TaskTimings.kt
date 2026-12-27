@@ -40,4 +40,4 @@ abstract class TaskTimings :
         val duration = result.endTime - result.startTime
         log.lifecycle("$end task=${event.descriptor.taskPath} start=$start duration=${duration}ms outcome=$outcome")
     }
-}\n
+}
