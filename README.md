@@ -2,6 +2,8 @@
 
 A Kotlin and Jetpack Compose counter app with a Gradle version catalog, ktlint and tested build plugins.
 
+The `app/` module hosts MainActivity and the device test. It depends on `library/`, which owns the reusable Compose screen, counter logic and JVM test. Update the namespace in both modules when renaming the project.
+
 ## Start a project
 
 1. Install JDK 17, Android SDK Platform 36 and Build Tools 36.0.0. Set ANDROID_HOME or configure local.properties. The example runs on Android 13 (API 33) and newer.
@@ -14,4 +16,4 @@ GitHub Actions runs checks and uploads the debug APK on master, pull requests an
 
 Device tests are off by default. With a connected device or running emulator, use `./gradlew :app:connectedDebugAndroidTest`. To enable them in CI, uncomment the two steps marked in .github/workflows/ci.yml, keeping the regular build step.
 
-Task timings are automatic in Actions. Use `-PtaskTimings=true` locally. The [OpenTelemetry plugin](buildSrc/README.md) is available on request through the app plugins block. The example sends no telemetry.
+Task timings are automatic in Actions. Use `-PtaskTimings=true` locally. The [OpenTelemetry plugin](buildSrc/README.md) is available on request through the app plugins block. The example sends no telemetry.\n

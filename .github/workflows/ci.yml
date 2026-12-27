@@ -1,0 +1,51 @@
+name: Android CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+      - name: Check Kotlin, Android lint, unit tests and build debug APK
+        run: ./gradlew --no-daemon ktlintCheck :app:lint :library:lint check :app:assembleDebug
+
+      # Optional device tests. Uncomment both steps together.
+      # - name: Prepare the hosted runner for the Android emulator
+      #   run: |
+      #     test -w /dev/kvm || sudo chown "$USER" /dev/kvm
+      #     # The emulator needs 7.2 GiB free even with a smaller data partition.
+      #     # This Kotlin app doesn't use the runner's preinstalled native toolchains.
+      #     if [[ -d "$ANDROID_HOME/ndk" ]]; then
+      #       sudo rm -r -- "${ANDROID_HOME:?}/ndk"
+      #     fi
+      #     df -h "$HOME"
+      # - name: Run Android 13 device tests
+      #   uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2
+      #   with:
+      #     api-level: 33
+      #     target: aosp_atd
+      #     emulator-boot-timeout: 240
+      #     emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim -camera-back none
+      #     arch: x86_64
+      #     script: ./gradlew --no-daemon :app:connectedDebugAndroidTest
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: template-android-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error\n
